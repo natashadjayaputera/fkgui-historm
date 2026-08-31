@@ -161,11 +161,11 @@ public class PlayerDataManager : MonoBehaviour
         int totalBestClearTime = (int)playerData.GetTotalBestTime();
         int totalScore = (playerData.GetTotalMissionCleared() * 1000) + playerData.GetTotalCrown();
 
-        string scoreKey = playerData.subjectGroup == 1 ? "FirstGroupScore" : "SecondGroupScore";
+        string scoreKey = "AllGroupScore";
 
         List<StatisticUpdate> statUpdate = new List<StatisticUpdate>();
         statUpdate.Add(new StatisticUpdate() { StatisticName = scoreKey, Value = totalScore });
-        statUpdate.Add(new StatisticUpdate() { StatisticName = "TotalBestClearTime", Value = totalBestClearTime });
+        statUpdate.Add(new StatisticUpdate() { StatisticName = "AllTotalBestClearTime", Value = totalBestClearTime });
 
         var req = new UpdatePlayerStatisticsRequest() { Statistics = statUpdate };
         PlayFabClientAPI.UpdatePlayerStatistics(req, onSaveStatSuccess, onSaveStatFailed);

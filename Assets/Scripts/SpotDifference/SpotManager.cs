@@ -101,4 +101,38 @@ public class SpotManager : StageManager
             }
         }
     }
+
+    public override void EnableCheat()
+    {
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            Debug.Log("Cheat activated: All spots will be marked as found!");
+
+            // Iterate through all spots and mark them as found
+            for (int i = 0; i < spotsData.spotsPositions.Count; i++)
+            {
+                if (!foundSpotIdxs.Contains(i)) // Only mark spots that haven't been found yet
+                {
+                    foundSpotIdxs.Add(i);
+                    leftImageController.SpawnSpottedMarker(spotsData.spotsPositions[i]);
+                    rightImageController.SpawnSpottedMarker(spotsData.spotsPositions[i]);
+                }
+            }
+
+            // Update the found spot count and UI
+            foundSpotCount = spotCount;
+            spotCountText.text = $"{foundSpotCount}/{spotCount}";
+
+            // Trigger the end-of-level logic
+            isHintActive = false;
+            HintButton.SetActive(false);
+            hintTimer = -1;
+            DOVirtual.DelayedCall(1f, delegate
+            {
+                mainGameCanvas.SetActive(false);
+                postQuizCanvas.SetActive(true);
+                postQuizManager.InitializeQuiz();
+            });
+        }
+    }
 }

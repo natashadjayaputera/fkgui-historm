@@ -31,7 +31,7 @@ public class RankingScreen : MonoBehaviour
     private void GetLeaderboard()
     {
         PlayerProfileViewConstraints constraints = new PlayerProfileViewConstraints() { ShowDisplayName = true, ShowLastLogin = true, ShowStatistics = true, ShowAvatarUrl = true };
-        string statName = PlayerDataManager.instance.playerData.subjectGroup == 1 ? "FirstGroupScore" : "SecondGroupScore";
+        string statName = "AllGroupScore";
         var req = new GetLeaderboardRequest() { MaxResultsCount = 100, StatisticName = statName, ProfileConstraints = constraints };
         PlayFabClientAPI.GetLeaderboard(req, onGetLeaderboard, onLoadLeaderboardFailed);
         PopupManager.instance.ShowStatusPopup("Loading leaderboard..");
@@ -167,7 +167,7 @@ public class RankingScreen : MonoBehaviour
         int totalClearTime = 0;
         for (int j = 0; j < stats.Count; j++)
         {
-            if (stats[j].Name.Equals("TotalBestClearTime"))
+            if (stats[j].Name.Equals("AllTotalBestClearTime"))
             {
                 totalClearTime = stats[j].Value;
             }

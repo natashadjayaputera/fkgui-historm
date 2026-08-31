@@ -253,9 +253,11 @@ public class MatchStageManager : StageManager
     {
         if (Input.GetKeyDown(KeyCode.C))
         {
+            IsMoving = true;
             foreach (var item in Answers)
             {
                 item.Target.GetComponent<QuestionPicture>().ActivateCheat(item.Position.ToString());
+                item.Target.GetComponent<QuestionPicture>().MoveToCorrectPosition(item.Position);
             }
         }
     }
@@ -329,6 +331,7 @@ public class MatchStageManager : StageManager
     protected override void Update()
     {
         base.Update();
+        //CHEAT: uncomment this to enable cheat
         //ActivateCheat();
     }
 }

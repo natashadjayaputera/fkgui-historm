@@ -33,7 +33,7 @@ public class JigsawPiece : MonoBehaviour, IBeginDragHandler, IEndDragHandler,IDr
             CurrentAnswer.CurrentPiece = null;
             CurrentAnswer = null;
         }
-        
+
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -56,7 +56,7 @@ public class JigsawPiece : MonoBehaviour, IBeginDragHandler, IEndDragHandler,IDr
             }
 
             PrevPos = eventData.pointerCurrentRaycast.worldPosition;
-            
+
             transform.position = eventData.pointerCurrentRaycast.worldPosition.WithZ(transform.position.z);
         }
         else

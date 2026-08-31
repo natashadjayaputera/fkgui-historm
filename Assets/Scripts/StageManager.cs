@@ -126,6 +126,7 @@ public class StageManager : MonoBehaviour
         isPaused = _isPaused;
     }
 
+    // CHEAT: change to true
     bool CheatEnabled = false;
 
     public virtual void EnableCheat()

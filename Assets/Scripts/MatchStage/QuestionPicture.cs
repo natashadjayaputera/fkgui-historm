@@ -46,7 +46,23 @@ public class QuestionPicture : MonoBehaviour, IPointerEnterHandler,IPointerExitH
         hintText = hint;
     }
 
-    
+    public void MoveToCorrectPosition(Vector2Int correctPosition)
+    {
+        // Calculate the correct local position based on the grid
+        Vector3 newPosition = new Vector3(
+            correctPosition.x * MatchStageManager.HorizontalRange,
+            correctPosition.y * MatchStageManager.VerticalRange,
+            transform.localPosition.z
+        );
+
+        // Update the picture's position
+        transform.localPosition = newPosition;
+
+        // Mark the picture as solved
+        Solved = true;
+
+        Debug.Log($"{name} moved to correct position: {correctPosition}");
+    }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
